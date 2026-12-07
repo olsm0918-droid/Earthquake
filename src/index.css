@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Explicit Leaflet container sizing and control accessibility */
+.science-map-container {
+  width: 100%;
+  height: 400px;
+  background-color: #e2e8f0;
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .science-map-container {
+    height: 500px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .science-map-container {
+    height: 580px;
+  }
+}
+
+/* Ensure Leaflet zoom controls have comfortable touch targets and clear contrast */
+.science-map-container .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 18px;
+  color: #0f172a;
+  background-color: #ffffff;
+  border-bottom-color: #e2e8f0;
+}
+
+.science-map-container .leaflet-bar a:hover {
+  background-color: #f8fafc;
+  color: #0284c7;
+}
+
+.science-map-container .leaflet-control-attribution {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #334155;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.science-map-container .leaflet-control-attribution a {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+/* Leaflet popup styling for earthquake records */
+.science-map-container .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.14);
+}
+
+.science-map-container .leaflet-popup-content {
+  margin: 14px 16px;
+  font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f172a;
+}
+
+.eq-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.eq-popup-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.eq-popup-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eq-popup-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.eq-popup-row dt {
+  margin: 0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.eq-popup-row dd {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.eq-popup-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.eq-popup-depth-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eq-popup-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+}
+
+.eq-popup-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #475569;
+  font-weight: 400;
+}
+
+.eq-popup-footer {
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+}
+
+.eq-popup-footer a {
+  color: #0369a1;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
