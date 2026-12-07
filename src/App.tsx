@@ -357,7 +357,7 @@ export default function App() {
             <span>세계 지진 관측 지도</span>
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-            지구는 지금 어디서 흔들릴까?
+            지진
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
             미국 지질조사국(USGS)의 규모 2.5 이상 지진 자료를 기간·최소 규모·깊이
@@ -600,7 +600,7 @@ export default function App() {
       </main>
 
       <footer className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 border-t border-slate-200/80 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-        <span>중학교 과학 수업용 세계지도 · 지구는 지금 어디서 흔들릴까?</span>
+        <span>중학교 과학 수업용 세계지도 · 지진</span>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>
             지진 데이터:{' '}
